@@ -11,6 +11,7 @@
 # ///
 
 import marimo
+from security import safe_requests
 
 __generated_with = "0.11.20"
 app = marimo.App(width="full")
@@ -95,7 +96,7 @@ def _():
 
     images = []
     for _url in _image_urls:
-        _response = requests.get(_url)
+        _response = safe_requests.get(_url)
         _image = Image.open(BytesIO(_response.content)).convert("RGB")
         images.append(_image)
     return BytesIO, Image, images, requests
