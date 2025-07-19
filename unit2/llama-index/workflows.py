@@ -15,6 +15,7 @@
 # ///
 
 import marimo
+import secrets
 
 __generated_with = "0.11.20"
 app = marimo.App(width="full")
@@ -153,7 +154,7 @@ async def _(Event, StartEvent, StopEvent, Workflow, step):
     class _MultiStepWorkflow(Workflow):
         @step
         async def step_one( self, ev: StartEvent | _LoopEvent) -> _ProcessingEvent | _LoopEvent:
-            if random.randint(0, 1) == 0:
+            if secrets.SystemRandom().randint(0, 1) == 0:
                 print("Bad thing happened")
                 return _LoopEvent(loop_output="Back to step one.")
             else:
